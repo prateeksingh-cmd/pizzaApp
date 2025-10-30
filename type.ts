@@ -29,3 +29,13 @@ let person2:Person={
 
 }
 let people:Person[]=[person1,person2]
+
+let myname="bob"
+const myName="bob"
+
+type User = {
+    username:string
+    role:"guest"|"member" | "admin"
+}
+
+type UserRole="guest"|"member"|"admin"

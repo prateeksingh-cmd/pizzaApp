@@ -2,22 +2,24 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 var readlineSync = require("readline-sync");
 var menu = [
-    { name: "Margherita", price: 8 },
-    { name: "pepperoni", price: 10 },
-    { name: "Hawannian", price: 10 },
-    { name: "Veggie", price: 9 }
+    { id: 1, name: "Margherita", price: 8 },
+    { id: 2, name: "pepperoni", price: 10 },
+    { id: 3, name: "Hawannian", price: 10 },
+    { id: 4, name: "Veggie", price: 9 }
 ];
 var cashInRegister = 100;
 var orderQueue = [];
+//  here orderque can also be done by making its tyope and implenet it same manner 
 //  First Challenge
 //  a utility fn to add new pizza that adds pizza object and add new to menu
 var a = readlineSync.question("Enter name of Pizza: ");
 var p = Number(readlineSync.question("Enter price to be add: "));
-function AddPizzaMenu(name, price) {
-    menu.push({ name: name, price: price });
+var q = Number(readlineSync.question("Enter id of the pizza: "));
+function AddPizzaMenu(name, price, id) {
+    menu.push({ id: id, name: name, price: price });
     console.log("updated menu:", menu);
 }
-AddPizzaMenu(a, p);
+AddPizzaMenu(a, p, q);
 //  second challenge 
 // write another utility function place order that takes a pizza name and fins object in pizza menu
 //  add the income to cash registr
@@ -42,5 +44,30 @@ function placeorder(name) {
     console.log(" Order queue:", orderQueue);
     return pizza;
 }
-var pizzaname = readlineSync.question("Enter the pizza you want to search");
+var pizzaname = readlineSync.question("Enter the pizza you want to search: ");
 placeorder(pizzaname);
+//  challenge
+//  write a code to check a parameter is string or a number, and use the menu.fin() method accordingly
+var identifiers = readlineSync.question("Enter an identifier: ");
+function getPizzaDetails(identifier) {
+    // check if identifier is a number or string
+    if (typeof identifier === "string") {
+        var pizza = menu.find(function (p) { return p.name.toLowerCase() === identifier.toLowerCase(); });
+        return pizza;
+    }
+    else if (typeof identifier === "number") {
+        var pizza = menu.find(function (p) { return p.id === identifier; });
+        return pizza;
+    }
+}
+// convert input to number if it looks like one
+var parsedIdentifier = !isNaN(Number(identifiers)) && identifiers.trim() !== ""
+    ? Number(identifiers)
+    : identifiers;
+var result = getPizzaDetails(parsedIdentifier);
+if (result) {
+    console.log("Pizza found:", result);
+}
+else {
+    console.log("Pizza not found");
+}
